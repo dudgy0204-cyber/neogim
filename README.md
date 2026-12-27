@@ -255,7 +255,7 @@ requests. `scripts/keepalive.sh` is designed for a **4-day interval** schedule d
 - [docs/demo-script.md](docs/demo-script.md) — under-3-minute English demo script + YouTube description (`#AWSAmplifyCompetition` first line)
 - [docs/article-draft.md](docs/article-draft.md) — Builder Center article draft (sections a–g incl. cost)
 - [docs/deploy-checklist.md](docs/deploy-checklist.md) — AWS / GitHub / deploy pre-flight
-- Agent Toolkit proof — to be recorded at deploy time in `docs/agent-toolkit-proof.md` (`aws agent-toolkit add-skill --skill-name aws-amplify`; see deploy checklist step 3)
+- [docs/agent-toolkit-proof.md](docs/agent-toolkit-proof.md) — Agent Toolkit proof: `aws agent-toolkit add-skill --skill-name aws-amplify` (v3) install transcript and the `aws amplifygen3` commands it guided (see deploy checklist step 3)
 
 ## Tests & verification
 

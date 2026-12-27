@@ -1,0 +1,226 @@
+{
+  "meta": {
+    "tested_at_kst": "2026-12-27 19:22:19",
+    "backend": "https://source-upload-e1fdc8--neogim.backend.amplify.app",
+    "handover_id": "cfa7b1f4-a754-4610-9ac0-df160ce19af8",
+    "receipt_id": "ee128442-47fc-454e-a187-480822f099e5",
+    "team_id": "50fd10cc-a89a-478a-889a-b715d2fe226c",
+    "email_a": "neogim.preview.a.1227-192206@example.com",
+    "email_b": "neogim.preview.b.1227-192206@example.com",
+    "note": "throwaway preview QA accounts; password not stored"
+  },
+  "results": [
+    {
+      "test": "anon GET shift_handovers -> []",
+      "pass": true,
+      "detail": "HTTP 200 []"
+    },
+    {
+      "test": "anon GET receipts -> []",
+      "pass": true,
+      "detail": "HTTP 200 []"
+    },
+    {
+      "test": "anon POST shift_handovers -> 401/403",
+      "pass": true,
+      "detail": "HTTP 401 {\"code\":\"42501\",\"details\":null,\"hint\":\"The current role has no INSERT privilege on public.\\\"shift_handovers\\\". If this role should not reach it (private data), …"
+    },
+    {
+      "test": "anon PATCH handover_items -> 401/403",
+      "pass": true,
+      "detail": "HTTP 401 {\"code\":\"42501\",\"details\":null,\"hint\":\"The current role has no UPDATE privilege on public.\\\"handover_items\\\". If this role should not reach it (private data), t…"
+    },
+    {
+      "test": "user A sign-up",
+      "pass": true,
+      "detail": "HTTP 200 {\"token\":\"sZQxlSpETyTu0hYludoxVUQwljTotfnc\",\"user\":{\"name\":\"Alex Rivera\",\"email\":\"neogim.preview.a.1227-192206@example.c…"
+    },
+    {
+      "test": "user A sign-in",
+      "pass": true,
+      "detail": "HTTP 200 {\"redirect\":false,\"token\":\"f3w9myNjTysMBJtSDfRqiuV6zzqMFJRP\",\"user\":{\"name\":\"Alex Rivera\",\"email\":\"neogim.preview.a.1227…"
+    },
+    {
+      "test": "user A /auth/token JWT",
+      "pass": true,
+      "detail": "uid=wLzxm6gdDh6NQF0QzLUbADKrwvOfJTnS token=eyJhbGciOiJFUzI1NiIsImtp..."
+    },
+    {
+      "test": "create_team RPC",
+      "pass": "PFDGZY",
+      "detail": "HTTP 200 {\"id\":\"50fd10cc-a89a-478a-889a-b715d2fe226c\",\"name\":\"Neogim Preview QA\",\"join_code\":\"PFDGZY\",\"created_by\":\"wLzxm6gdDh6NQF0QzLUbADKrwvOfJTnS\",\"created_at\":\"2026-12-27T10:22:08.627277+00:00\"}"
+    },
+    {
+      "test": "insert shift_handover (authenticated)",
+      "pass": "cfa7b1f4-a754-4610-9ac0-df160ce19af8",
+      "detail": "HTTP 201 [{\"id\":\"cfa7b1f4-a754-4610-9ac0-df160ce19af8\",\"team_id\":\"50fd10cc-a89a-478a-889a-b715d2fe226c\",\"site_name\":\"Northlight QA Site (fictional)\",\"team_name\":\"Night Ops\",\"shift_date\":\"2026-12-27\",\"outgoing_…"
+    },
+    {
+      "test": "insert handover_items (1 non-critical, 2 critical)",
+      "pass": true,
+      "detail": "HTTP 201 [{\"id\":4,\"handover_id\":\"cfa7b1f4-a754-4610-9ac0-df160ce19af8\",\"position\":0,\"category\":\"security\",\"is_critical\":true,\"title\":\"Fire panel fault on B2 — engineer booked\",\"detail\":\"QA test item\",\"location…"
+    },
+    {
+      "test": "is_demo PATCH rejected (RLS WITH CHECK)",
+      "pass": true,
+      "detail": "HTTP 409 {\"code\":\"WRITE_CONFLICT\",\"details\":null,\"hint\":null,\"message\":\"the write was refused: it conflicts with an existing row or a constraint, or a row-level security policy does not allow it\"}"
+    },
+    {
+      "test": "after is_demo attempt: anon still cannot see the row",
+      "pass": true,
+      "detail": "HTTP 200 []"
+    },
+    {
+      "test": "DELETE unsigned critical item -> row NOT deleted",
+      "pass": true,
+      "detail": "DELETE HTTP 204; re-read HTTP 200 [{\"id\": 4, \"is_critical\": true, \"acknowledged_at\": null}]"
+    },
+    {
+      "test": "PATCH is_critical=false -> CRITICAL_LOCKED",
+      "pass": true,
+      "detail": "HTTP 400 {\"code\":\"P0001\",\"details\":null,\"hint\":null,\"message\":\"CRITICAL_LOCKED: a critical item cannot be made non-critical\"}"
+    },
+    {
+      "test": "receipt INSERT before close -> RECEIPT_BEFORE_CLOSE",
+      "pass": true,
+      "detail": "HTTP 400 {\"code\":\"P0001\",\"details\":null,\"hint\":null,\"message\":\"RECEIPT_BEFORE_CLOSE: close the handover first\"}"
+    },
+    {
+      "test": "close with unsigned critical items -> CLOSE_BLOCKED (trigger)",
+      "pass": true,
+      "detail": "HTTP 400 {\"code\":\"P0001\",\"details\":null,\"hint\":null,\"message\":\"CLOSE_BLOCKED: every critical item needs an acknowledgement before the shift can close\"}"
+    },
+    {
+      "test": "open handover header PATCH allowed (sanity)",
+      "pass": true,
+      "detail": "HTTP 200 [{\"id\":\"cfa7b1f4-a754-4610-9ac0-df160ce19af8\",\"team_id\":\"50fd10cc-a89a-478a-889a-b715d2fe226c\",\"site_name\":\"Northlight Q…"
+    },
+    {
+      "test": "acknowledge critical item 1",
+      "pass": true,
+      "detail": "HTTP 200 [{\"id\":4,\"handover_id\":\"cfa7b1f4-a754-4610-9ac0-df160ce19af8\",\"position\":0,\"category\":\"security\",\"is_critical\":true,\"title\":\"Fire panel fault on B2 — engineer b…"
+    },
+    {
+      "test": "acknowledge critical item 2",
+      "pass": true,
+      "detail": "HTTP 200 [{\"id\":5,\"handover_id\":\"cfa7b1f4-a754-4610-9ac0-df160ce19af8\",\"position\":1,\"category\":\"facility\",\"is_critical\":true,\"title\":\"CCTV camera 7 offline\",\"detail\":\"QA…"
+    },
+    {
+      "test": "edit acknowledged signature fields -> rejected",
+      "pass": true,
+      "detail": "HTTP 400 {\"code\":\"P0001\",\"details\":null,\"hint\":null,\"message\":\"An acknowledged item cannot be changed\"}"
+    },
+    {
+      "test": "close after signing -> closed + closed_at stamped",
+      "pass": "2026-12-27T10:22:11.691383+00:00",
+      "detail": "HTTP 200 [{\"id\":\"cfa7b1f4-a754-4610-9ac0-df160ce19af8\",\"team_id\":\"50fd10cc-a89a-478a-889a-b715d2fe226c\",\"site_name\":\"Northlight QA Site (fictional)\",\"team_name\":\"Night Ops\",\"shift_date\":\"2026-12-27\",\"outgoing_shift\":\"Day (07-15)\"…"
+    },
+    {
+      "test": "receipt INSERT after close",
+      "pass": true,
+      "detail": "HTTP 201 [{\"id\":\"ee128442-47fc-454e-a187-480822f099e5\",\"handover_id\":\"cfa7b1f4-a754-4610-9ac0-df160ce19af8\",\"receipt_number\":\"NG-20261227-52B3F4\",\"issued_at\":\"2026-12-27T10:22:11.932554+00:00\",\"issued_by\":\"Ale…"
+    },
+    {
+      "test": "closed handover header PATCH -> CLOSED_FROZEN",
+      "pass": true,
+      "detail": "HTTP 400 {\"code\":\"P0001\",\"details\":null,\"hint\":null,\"message\":\"CLOSED_FROZEN: a closed handover and its receipt evidence cannot be edited\"}"
+    },
+    {
+      "test": "closed handover item PATCH -> rejected",
+      "pass": true,
+      "detail": "HTTP 200 []"
+    },
+    {
+      "test": "closed handover item title unchanged after PATCH attempt",
+      "pass": true,
+      "detail": "title='VIP arrival note'"
+    },
+    {
+      "test": "closed handover item DELETE -> row NOT deleted",
+      "pass": true,
+      "detail": "DELETE HTTP 204; re-read HTTP 200 [{\"id\": 6}]"
+    },
+    {
+      "test": "receipt DELETE -> no privilege (4xx)",
+      "pass": true,
+      "detail": "HTTP 403 {\"code\":\"42501\",\"details\":null,\"hint\":\"The current role has no DELETE privilege on public.\\\"receipts\\\". If this role should not reach it (private data), there is nothing to fix. Otherwise, in a migrat…"
+    },
+    {
+      "test": "receipt PATCH -> no privilege (4xx)",
+      "pass": true,
+      "detail": "HTTP 403 {\"code\":\"42501\",\"details\":null,\"hint\":\"The current role has no UPDATE privilege on public.\\\"receipts\\\". If this role should not reach it (private data), there is nothing to fix. Otherwise, in a migrat…"
+    },
+    {
+      "test": "closed handover DELETE -> row NOT deleted (receipt kept)",
+      "pass": true,
+      "detail": "DELETE HTTP 204; re-read HTTP 200 [{\"id\": \"cfa7b1f4-a754-4610-9ac0-df160ce19af8\", \"status\": \"closed\"}]"
+    },
+    {
+      "test": "receipt still exists after delete attempts",
+      "pass": true,
+      "detail": "HTTP 200 [{\"id\": \"ee128442-47fc-454e-a187-480822f099e5\"}]"
+    },
+    {
+      "test": "user B sign-up/sign-in",
+      "pass": true,
+      "detail": "HTTP 200/200 uid=smysn4r6rK9UGDBoSw6ap9TWx7qseW8R"
+    },
+    {
+      "test": "user B (not in team) GET shift_handovers -> []",
+      "pass": true,
+      "detail": "HTTP 200 []"
+    },
+    {
+      "test": "user B cannot read team handover by id -> []",
+      "pass": true,
+      "detail": "HTTP 200 []"
+    },
+    {
+      "test": "user B cannot read team receipt -> []",
+      "pass": true,
+      "detail": "HTTP 200 []"
+    },
+    {
+      "test": "join_team valid code after 3 failures -> success",
+      "pass": true,
+      "detail": "HTTP 200 [{\"id\":\"50fd10cc-a89a-478a-889a-b715d2fe226c\",\"name\":\"Neogim Preview QA\",\"join_code\":\"PFDGZY\",\"created_by\":\"wLzxm6gdDh6NQF0QzLUbADKrwvOfJTnS\",\"created_at\":\"2026-12-27T10:22:08.627277+00:00\"}]"
+    },
+    {
+      "test": "user B (team member) now reads the same handover",
+      "pass": true,
+      "detail": "HTTP 200 [{\"id\":\"cfa7b1f4-a754-4610-9ac0-df160ce19af8\",\"status\":\"closed\"}]"
+    },
+    {
+      "test": "user B reads team items",
+      "pass": true,
+      "detail": "HTTP 200 n=3"
+    },
+    {
+      "test": "user B reads team receipt",
+      "pass": true,
+      "detail": "HTTP 200 [{\"id\":\"ee128442-47fc-454e-a187-480822f099e5\"}]"
+    },
+    {
+      "test": "11th wrong join_team code -> JOIN_RATE_LIMITED",
+      "pass": true,
+      "detail": "HTTP 400 {\"code\":\"P0001\",\"details\":null,\"hint\":null,\"message\":\"JOIN_RATE_LIMITED: too many failed join code attempts; try again in an hour\"}"
+    },
+    {
+      "test": "valid code while rate-limited -> also JOIN_RATE_LIMITED (hourly window)",
+      "pass": true,
+      "detail": "HTTP 400 {\"code\":\"P0001\",\"details\":null,\"hint\":null,\"message\":\"JOIN_RATE_LIMITED: too many failed join code attempts; try again in an hour\"}"
+    },
+    {
+      "test": "final anon GET shift_handovers -> []",
+      "pass": true,
+      "detail": "HTTP 200 []"
+    },
+    {
+      "test": "final anon GET receipts -> []",
+      "pass": true,
+      "detail": "HTTP 200 []"
+    }
+  ],
+  "passed": 42,
+  "total": 42
+}
