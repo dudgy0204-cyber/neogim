@@ -46,8 +46,8 @@ Neogim (넘김) — A handover is not a message. It's a receipt.
 A signed shift-handover checklist for 24/7 teams. Critical items must be acknowledged before a shift can close.
 
 Built for the AWS Amplify Your Ideas Competition (#workplace-efficiency).
-Live: [LIVE_URL]
-Code (MIT): [GITHUB_URL]
+Live: https://neogim.amplify.app
+Code (MIT): https://github.com/dudgy0204-cyber/neogim
 
 Stack: AWS Amplify Gen 3 (Hosting + PostgreSQL 17 + Better Auth + Data API + Row-Level Security), Vite + React + TypeScript, SHA-256 receipts verified offline. Basic plan: $0/month.
 Demo data is fictional (Northlight Resort & Convention). Voice-over recorded by the author; no music.
@@ -58,7 +58,7 @@ Demo data is fictional (Northlight Resort & Convention). Voice-over recorded by 
 - [ ] Runtime is **< 3:00** (shown by the editor / YouTube).
 - [ ] Competition named **verbally** at 0:00 and at the end.
 - [ ] Description's **first line** is `#AWSAmplifyCompetition`.
-- [ ] `[LIVE_URL]` and `[GITHUB_URL]` replaced with the real links and clicked to confirm they load.
+- [x] Live and GitHub links filled in: https://neogim.amplify.app · https://github.com/dudgy0204-cyber/neogim (both load).
 - [ ] No third-party logos, trademarks, copyrighted music, or real personal data are visible.
 - [ ] Captions match the voice-over; 1080p; audio clear.
 - [ ] Visibility: **Public** (not Unlisted).

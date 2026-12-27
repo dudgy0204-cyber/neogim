@@ -5,7 +5,8 @@ shift must know; the incoming shift signs the **critical** items; and a shift **
 every critical item has a signature. Each closed shift gets a timestamped, SHA-256-verifiable receipt.
 
 - **Category:** `#workplace-efficiency` — built for the **AWS Amplify Your Ideas Competition**
-- **Live demo:** `[LIVE_URL — add after deploy]`
+- **Live demo:** [https://neogim.amplify.app](https://neogim.amplify.app) (production · backend `https://neogim.backend.amplify.app`)
+- **Source (MIT):** [github.com/dudgy0204-cyber/neogim](https://github.com/dudgy0204-cyber/neogim)
 - **Stack:** Vite + React + TypeScript · AWS Amplify Gen 3 (Hosting · PostgreSQL 17 · Better Auth · Data API · Row-Level Security)
 - **Cost:** **$0/month** on the Amplify Basic plan — no AI calls, deterministic guard
 - **License:** [MIT](LICENSE)
@@ -226,7 +227,9 @@ aws amplifygen3 deploy --env production       # https://<app>.amplify.app
 
 See **[docs/deploy-checklist.md](docs/deploy-checklist.md)** for the 5-minute pre-flight (build gates,
 Agent Toolkit proof, GitHub, RLS/trigger tests, keep-alive, ship gate). The adapter is type-checked and
-bundled in `npm run build`; it has not been run against a live AWS backend in this repository yet.
+bundled in `npm run build`, and it runs against the live production backend (`https://neogim.backend.amplify.app`,
+deployed 2026-12-27: anonymous reads return `[]` and anonymous writes are refused with `42501`, an unsigned
+critical item blocks close with `CLOSE_BLOCKED`, and a signed, closed shift's receipt verifies as **Chain verified**).
 
 ### Keep-alive during judging
 
@@ -270,9 +273,11 @@ requests. `scripts/keepalive.sh` is designed for a **4-day interval** schedule d
 
 - The receipt insert happens right after the handover update (safe to retry, but not one transaction
   yet — a `close_handover()` RPC could make it atomic).
-- `db/schema.sql` has been reviewed line by line but not executed against a live Amplify Gen 3
-  backend; `docs/deploy-checklist.md` step 6 runs the trigger, RLS and join-rate-limit checks on the
-  preview branch before production.
+- `db/schema.sql` is applied as migration `20261227101542_neogim_schema` on the preview and
+  production branches. The preview branch passed the step-6 guard-bypass checks 42/42 before
+  production went live (`docs/proof/preview-security-results-2026-12-27.json`); production repeated
+  the core smoke flow (anon read `[]` / write refused, `CLOSE_BLOCKED`, sign, close, receipt
+  **Chain verified**).
 - A signature is tamper-evident (a stored row changed later no longer hashes to its signature or the
   receipt root), not a legal e-signature or an external timestamp.
 - Neogim proves that the next shift *signed* an item, not that they understood it.

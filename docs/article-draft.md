@@ -1,7 +1,7 @@
 # Neogim: I Turned the 6 A.M. Shift Handover Into a Signed Receipt
 
-> **DRAFT — publish-time checklist at the bottom. Replace `[LIVE_URL]`, `[REPO_URL]`, `[VIDEO_URL]`
-> and `[AGENT_TOOLKIT_PROOF]` only after the production deploy is verified, then delete this block.**
+> **DRAFT — publish-time checklist at the bottom. `[LIVE_URL]` and `[REPO_URL]` are filled in
+> (production verified 2026-12-27). Still pending: `[VIDEO_URL]`. Delete this block before publishing.**
 
 **Short description (≤512 chars):**
 Neogim turns a 24/7 shift handover into a signed checklist. Critical items block closing the shift
@@ -155,10 +155,10 @@ with proof. It is a tool teams use at work every day, and a window into how it r
 
 ## (g) Links
 
-- **Live app:** [LIVE_URL]
-- **GitHub repository (MIT):** [REPO_URL]
+- **Live app:** https://neogim.amplify.app
+- **GitHub repository (MIT):** https://github.com/dudgy0204-cyber/neogim
 - **Demo video (2:52, under the 3:00 limit):** [VIDEO_URL]
-- **Agent Toolkit proof (Amplify skill install + usage):** [AGENT_TOOLKIT_PROOF]
+- **Agent Toolkit proof (Amplify skill install + usage):** https://github.com/dudgy0204-cyber/neogim/blob/main/docs/agent-toolkit-proof.md
 - **Architecture & run instructions:** `README.md` in the repository
 
 ---
@@ -181,7 +181,7 @@ Cloud page for account and team setup. Data access goes through one `BackendAdap
   **Chain verified**), the history filters, creating a new handover, and the 390 px mobile layout —
   0 console errors.
 - **Agent Toolkit:** built with the AWS Amplify skill; install command and screenshots are recorded in
-  [AGENT_TOOLKIT_PROOF].
+  [docs/agent-toolkit-proof.md](agent-toolkit-proof.md).
 
 *Screenshot 2 — Close blocked: the incoming shift has not signed the four critical items.*
 `![Handover detail page with a red banner: Close blocked — 4 critical items need a signature](docs/screenshots/desktop-handover-blocked.png)`
@@ -196,10 +196,10 @@ Cloud page for account and team setup. Data access goes through one `BackendAdap
 
 ## Publish-time checklist (delete before publishing)
 
-- [ ] Production URL live and checked → replace `[LIVE_URL]`; update the description and screenshot links.
-- [ ] GitHub repository public with `LICENSE` (MIT) → replace `[REPO_URL]`.
+- [x] Production URL live and checked → https://neogim.amplify.app
+- [x] GitHub repository public with `LICENSE` (MIT) → https://github.com/dudgy0204-cyber/neogim
 - [ ] Demo video uploaded public, description first line `#AWSAmplifyCompetition` → replace `[VIDEO_URL]`.
-- [ ] `docs/agent-toolkit-proof.md` committed with real screenshots → replace `[AGENT_TOOLKIT_PROOF]`.
+- [x] `docs/agent-toolkit-proof.md` committed → linked as the GitHub file in (g).
 - [ ] Confirm the screenshots on the live URL are current (retake after deploy if the UI changed).
 - [ ] Word count ≥ 500 (this draft: ~1,620 words in (a)–(g), ~1,910 with Build notes); every number matches the deployed app.
 - [ ] Pre-publish cross-check (Seoyun + Bbosongi) completed before `Publish` on Builder Center.

@@ -143,10 +143,10 @@ aws amplifygen3 deploy --env production
 curl -I https://neogim.amplify.app      # or the URL Amplify prints for production
 ```
 
-- [ ] Production URL recorded: `____________________________`
-- [ ] Repeat the smoke test on production (sandbox demo, sign-up, team, publish, sign, close, receipt).
-- [ ] Replace every `[LIVE_URL]`, `[REPO_URL]`, `[VIDEO_URL]` placeholder in README / demo script /
-      article draft with the real URLs.
+- [x] Production URL recorded: `https://neogim.amplify.app` (backend `https://neogim.backend.amplify.app`, deployment `q8aemj7yly`, 2026-12-27)
+- [x] Repeat the smoke test on production (sign-up, team, publish, close blocked, sign, close, receipt **Chain verified**) — 24/24 Data API checks plus the browser flow.
+- [x] Replace every `[LIVE_URL]`, `[REPO_URL]` / `[GITHUB_URL]` placeholder in README / demo script /
+      article draft with the real URLs (`[VIDEO_URL]` stays pending until the video is uploaded).
 - [ ] Add the production screenshots (`docs/screenshots/desktop.png`, `mobile.png`, `desktop-receipt.png`)
       — they currently show the Sandbox demo.
 
