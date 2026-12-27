@@ -9,6 +9,7 @@ import {
   verifyReceipt,
 } from '../src/lib/receipt.ts'
 import { buildDemoSeed } from '../src/lib/seed.ts'
+import { toIsoTimestamp } from '../src/lib/format.ts'
 import type { Handover, HandoverItem } from '../src/types.ts'
 
 function makeHandover(overrides: Partial<Handover> = {}): Handover {
@@ -169,4 +170,25 @@ test('receipt root hash changes when the issue time changes', async () => {
   const a = await computeReceiptRoot(handover, items, '2026-12-27T06:20:00.000Z')
   const b = await computeReceiptRoot(handover, items, '2026-12-27T06:21:00.000Z')
   assert.notEqual(a, b)
+})
+
+test('a receipt signed over Date#toISOString() still verifies after the database returns +00:00 timestamps', async () => {
+  // Live Amplify Gen 3 preview: PostgreSQL returned "2026-12-27T10:25:40.374+00:00" while the
+  // signature had been computed over "2026-12-27T10:25:40.374Z", so the cloud receipt failed
+  // verification until the adapter normalised timestamps back to the ISO "Z" form.
+  const signedAt = '2026-12-27T10:25:40.374Z'
+  const issuedAt = '2026-12-27T10:25:47.937Z'
+  const handover = makeHandover({ id: 'a0b0ec4e-1305-44b7-a198-8d612d27d672', isDemo: false })
+  const base = makeItem('7', { handoverId: handover.id, title: 'Fire panel fault on B2' })
+  const sig = await computeAckSignature(base, 'Sam Han', signedAt)
+  const signedItem: HandoverItem = { ...base, acknowledgedAt: signedAt, acknowledgedBy: 'Sam Han', ackSignature: sig }
+  const receipt = await issueReceipt(handover, [signedItem], 'Sam Han', issuedAt)
+  assert.equal(toIsoTimestamp('2026-12-27T10:25:40.374+00:00'), signedAt)
+  assert.equal(toIsoTimestamp('2026-12-27T10:25:47.937+00:00'), issuedAt)
+  // what the Data API returns for the same rows
+  const dbItem: HandoverItem = { ...signedItem, acknowledgedAt: toIsoTimestamp('2026-12-27T10:25:40.374+00:00') }
+  const dbReceipt = { ...receipt, issuedAt: toIsoTimestamp('2026-12-27T10:25:47.937+00:00') as string }
+  assert.equal((await verifyReceipt(handover, [dbItem], dbReceipt)).ok, true)
+  // and the raw Postgres string, unnormalised, is exactly what used to break it
+  assert.equal((await verifyReceipt(handover, [{ ...signedItem, acknowledgedAt: '2026-12-27T10:25:40.374+00:00' }], receipt)).ok, false)
 })

@@ -12,6 +12,7 @@ import type {
   TeamInfo,
 } from '../types.ts'
 import { AMPLIFY_ENV } from './env.ts'
+import { toIsoTimestamp } from './format.ts'
 import { computeGuard } from './guard.ts'
 import { computeAckSignature, issueReceipt } from './receipt.ts'
 
@@ -69,9 +70,9 @@ function toHandover(row: HandoverRow): Handover {
     outgoingLead: row.outgoing_lead,
     incomingLead: row.incoming_lead ?? '',
     status: row.status,
-    closedAt: row.closed_at,
+    closedAt: toIsoTimestamp(row.closed_at),
     closedBy: row.closed_by,
-    createdAt: row.created_at,
+    createdAt: toIsoTimestamp(row.created_at) ?? row.created_at,
     isDemo: row.is_demo,
   }
 }
@@ -90,7 +91,7 @@ function toItem(row: Row): HandoverItem {
     title: row.title ?? '',
     detail: row.detail ?? '',
     location: row.location ?? '',
-    acknowledgedAt: row.acknowledged_at ?? null,
+    acknowledgedAt: toIsoTimestamp(row.acknowledged_at),
     acknowledgedBy: row.acknowledged_by ?? null,
     acknowledgedByUserId: row.acknowledged_by_user ?? null,
     ackSignature: row.ack_signature ?? null,
@@ -102,7 +103,7 @@ function toReceipt(row: Row): Receipt {
     id: row.id,
     handoverId: row.handover_id,
     receiptNumber: row.receipt_number,
-    issuedAt: row.issued_at,
+    issuedAt: toIsoTimestamp(row.issued_at) ?? String(row.issued_at ?? ''),
     issuedBy: row.issued_by,
     rootHash: row.root_hash,
     itemCount: row.item_count,

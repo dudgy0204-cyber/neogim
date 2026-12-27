@@ -20,6 +20,18 @@ const timeFmt = new Intl.DateTimeFormat('en-GB', {
   hour12: false,
 })
 
+/**
+ * Normalises a timestamp read back from the database to the ISO-8601 "…Z" form the app signs
+ * and hashes. PostgreSQL (Data API) returns timestamptz as "2026-12-27T10:25:40.374+00:00",
+ * while signatures and the receipt root hash are computed over Date#toISOString() ("…Z").
+ * Without this, the same instant would hash differently after a reload.
+ */
+export function toIsoTimestamp(ts: string | null | undefined): string | null {
+  if (ts === null || ts === undefined) return null
+  const d = new Date(ts)
+  return Number.isNaN(d.getTime()) ? ts : d.toISOString()
+}
+
 export function formatDate(iso: string): string {
   const d = new Date(iso)
   if (Number.isNaN(d.getTime())) return iso
