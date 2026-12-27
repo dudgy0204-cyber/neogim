@@ -6,3 +6,6 @@ dist/
 keepalive.log
 *.log
 .DS_Store
+
+.secrets/
+/amplify.local.json

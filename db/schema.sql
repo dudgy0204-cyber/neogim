@@ -5,8 +5,10 @@
 --
 --  HOW TO APPLY
 --    1. aws amplifygen3 local init --type fullstack
---    2. cp db/schema.sql migrations/0001_neogim.sql
---    3. aws amplifygen3 deploy            (preview)  /  --env production
+--    2. aws amplifygen3 local migration create --description "neogim schema"
+--    3. paste the SQL below into the new migrations/<timestamp>_neogim_schema.sql
+--       (this repo ships it as migrations/20261227101542_neogim_schema.sql, byte-identical)
+--    4. aws amplifygen3 deploy            (preview)  /  --env production
 --
 --  REQUEST MODEL (Amplify Gen 3)
 --    • Publishable key only           -> role `anon`            (public, RLS applies)

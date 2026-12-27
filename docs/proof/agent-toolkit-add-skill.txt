@@ -1,0 +1,128 @@
+# Agent Toolkit install transcript — 2026-12-27 19:14 KST (workspace Linux, aws-cli/2.44.8)
+$ aws --version
+aws-cli/2.44.8 Python/3.14.10 Linux/6.12.123-guest-1.2 exe/x86_64.debian.13
+
+$ aws agent-toolkit add-skill --skill-name aws-amplify --region us-east-1
+  Installed aws-amplify (v3) to Claude Code — ~/.claude/skills.
+
+$ aws agent-toolkit list-installed-skills
+{
+    "skills": [
+        {
+            "agent": "Claude Code",
+            "name": "aws-amplify",
+            "path": "/workspace/.claude/skills/aws-amplify/SKILL.md"
+        }
+    ]
+}
+
+
+$ ls -la ~/.claude/skills/aws-amplify
+total 28
+drwxr-xr-x 3 1000 1000  4096 Dec 27 19:14 .
+drwxr-xr-x 3 1000 1000  4096 Dec 27 19:14 ..
+-rw-r--r-- 1 1000 1000    18 Dec 27 19:14 .aws-skill-metadata
+-rw-r--r-- 1 1000 1000 11652 Dec 27 19:14 SKILL.md
+drwxr-xr-x 2 1000 1000  4096 Dec 27 19:14 references
+
+$ ls ~/.claude/skills/aws-amplify/* (recursive)
+/workspace/.claude/skills/aws-amplify/.aws-skill-metadata
+/workspace/.claude/skills/aws-amplify/SKILL.md
+/workspace/.claude/skills/aws-amplify/references/access-control.md
+/workspace/.claude/skills/aws-amplify/references/agent-workflows.md
+/workspace/.claude/skills/aws-amplify/references/backend-add.md
+/workspace/.claude/skills/aws-amplify/references/backend-auth-config.md
+/workspace/.claude/skills/aws-amplify/references/backend-auth-data-api.md
+/workspace/.claude/skills/aws-amplify/references/backend-auth-email-templates.md
+/workspace/.claude/skills/aws-amplify/references/backend-auth-grants-rls.md
+/workspace/.claude/skills/aws-amplify/references/backend-auth-keys.md
+/workspace/.claude/skills/aws-amplify/references/backend-auth-policies.md
+/workspace/.claude/skills/aws-amplify/references/backend-auth-signin.md
+/workspace/.claude/skills/aws-amplify/references/backend-auth-signup-email.md
+/workspace/.claude/skills/aws-amplify/references/backend-auth-users.md
+/workspace/.claude/skills/aws-amplify/references/backend-available.md
+/workspace/.claude/skills/aws-amplify/references/backend-database-cloud.md
+/workspace/.claude/skills/aws-amplify/references/backend-database-connect.md
+/workspace/.claude/skills/aws-amplify/references/backend-database-local.md
+/workspace/.claude/skills/aws-amplify/references/backend-database-orm.md
+/workspace/.claude/skills/aws-amplify/references/backend-deploy.md
+/workspace/.claude/skills/aws-amplify/references/backend-endpoint.md
+/workspace/.claude/skills/aws-amplify/references/backend-environments.md
+/workspace/.claude/skills/aws-amplify/references/backend-local-commands.md
+/workspace/.claude/skills/aws-amplify/references/backend-local-dev-server.md
+/workspace/.claude/skills/aws-amplify/references/backend-local-run.md
+/workspace/.claude/skills/aws-amplify/references/backend-local-setup.md
+/workspace/.claude/skills/aws-amplify/references/backend-migrations-applied.md
+/workspace/.claude/skills/aws-amplify/references/backend-migrations-create.md
+/workspace/.claude/skills/aws-amplify/references/backend-migrations-seed-types.md
+/workspace/.claude/skills/aws-amplify/references/backend-overview.md
+/workspace/.claude/skills/aws-amplify/references/backend-page-with-login.md
+/workspace/.claude/skills/aws-amplify/references/backend-postgres-best-practices.md
+/workspace/.claude/skills/aws-amplify/references/backend-remove.md
+/workspace/.claude/skills/aws-amplify/references/backend-sdk-admin.md
+/workspace/.claude/skills/aws-amplify/references/backend-sdk-auth.md
+/workspace/.claude/skills/aws-amplify/references/backend-sdk-client.md
+/workspace/.claude/skills/aws-amplify/references/backend-sdk-server.md
+/workspace/.claude/skills/aws-amplify/references/backend-start.md
+/workspace/.claude/skills/aws-amplify/references/backend-troubleshooting-auth.md
+/workspace/.claude/skills/aws-amplify/references/backend-troubleshooting-commands.md
+/workspace/.claude/skills/aws-amplify/references/backend-troubleshooting-data.md
+/workspace/.claude/skills/aws-amplify/references/backend-troubleshooting-deploy-failures.md
+/workspace/.claude/skills/aws-amplify/references/backend-troubleshooting-deployed.md
+/workspace/.claude/skills/aws-amplify/references/backend-troubleshooting-stack.md
+/workspace/.claude/skills/aws-amplify/references/cli-json-output.md
+/workspace/.claude/skills/aws-amplify/references/command-output.md
+/workspace/.claude/skills/aws-amplify/references/core-app.md
+/workspace/.claude/skills/aws-amplify/references/core-env.md
+/workspace/.claude/skills/aws-amplify/references/core-git.md
+/workspace/.claude/skills/aws-amplify/references/core-routes.md
+/workspace/.claude/skills/aws-amplify/references/core-var.md
+/workspace/.claude/skills/aws-amplify/references/debugging-access-log.md
+/workspace/.claude/skills/aws-amplify/references/debugging-build-runtime.md
+/workspace/.claude/skills/aws-amplify/references/debugging-database-log.md
+/workspace/.claude/skills/aws-amplify/references/debugging-firewall-log.md
+/workspace/.claude/skills/aws-amplify/references/debugging.md
+/workspace/.claude/skills/aws-amplify/references/deployment-ci-cd.md
+/workspace/.claude/skills/aws-amplify/references/deployment-deploy.md
+/workspace/.claude/skills/aws-amplify/references/deployment-rollback.md
+/workspace/.claude/skills/aws-amplify/references/domains.md
+/workspace/.claude/skills/aws-amplify/references/firewall.md
+/workspace/.claude/skills/aws-amplify/references/gen2-ai.md
+/workspace/.claude/skills/aws-amplify/references/gen2-auth-backend.md
+/workspace/.claude/skills/aws-amplify/references/gen2-auth-mobile.md
+/workspace/.claude/skills/aws-amplify/references/gen2-auth-social.md
+/workspace/.claude/skills/aws-amplify/references/gen2-auth-web.md
+/workspace/.claude/skills/aws-amplify/references/gen2-cdk-geo-pubsub.md
+/workspace/.claude/skills/aws-amplify/references/gen2-data-client.md
+/workspace/.claude/skills/aws-amplify/references/gen2-data-relationships.md
+/workspace/.claude/skills/aws-amplify/references/gen2-data-schema.md
+/workspace/.claude/skills/aws-amplify/references/gen2-frontend-config-mobile.md
+/workspace/.claude/skills/aws-amplify/references/gen2-frontend-config.md
+/workspace/.claude/skills/aws-amplify/references/gen2-functions-apis.md
+/workspace/.claude/skills/aws-amplify/references/gen2-functions.md
+/workspace/.claude/skills/aws-amplify/references/gen2-hosting.md
+/workspace/.claude/skills/aws-amplify/references/gen2-sandbox-secrets.md
+/workspace/.claude/skills/aws-amplify/references/gen2-scaffolding.md
+/workspace/.claude/skills/aws-amplify/references/gen2-storage-client.md
+/workspace/.claude/skills/aws-amplify/references/gen2-storage.md
+/workspace/.claude/skills/aws-amplify/references/gen2.md
+/workspace/.claude/skills/aws-amplify/references/getting-started.md
+/workspace/.claude/skills/aws-amplify/references/gradual-deployment.md
+/workspace/.claude/skills/aws-amplify/references/identity-provider.md
+/workspace/.claude/skills/aws-amplify/references/integration-aws.md
+/workspace/.claude/skills/aws-amplify/references/integration-custom.md
+/workspace/.claude/skills/aws-amplify/references/integration-overview.md
+/workspace/.claude/skills/aws-amplify/references/isr-cache.md
+/workspace/.claude/skills/aws-amplify/references/logs-config.md
+/workspace/.claude/skills/aws-amplify/references/logs.md
+/workspace/.claude/skills/aws-amplify/references/metrics.md
+/workspace/.claude/skills/aws-amplify/references/networking-vpc.md
+/workspace/.claude/skills/aws-amplify/references/non-technical-users.md
+/workspace/.claude/skills/aws-amplify/references/pull-request-deployments.md
+/workspace/.claude/skills/aws-amplify/references/troubleshooting-build.md
+/workspace/.claude/skills/aws-amplify/references/troubleshooting-deploy-state.md
+/workspace/.claude/skills/aws-amplify/references/troubleshooting-errors.md
+/workspace/.claude/skills/aws-amplify/references/troubleshooting-git.md
+/workspace/.claude/skills/aws-amplify/references/troubleshooting-runtime.md
+/workspace/.claude/skills/aws-amplify/references/troubleshooting.md
+/workspace/.claude/skills/aws-amplify/references/what-not-to-do.md
